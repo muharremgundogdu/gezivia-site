@@ -1,0 +1,167 @@
+@font-face { font-family: Mona; font-weight: 400; font-display: swap; src: url(/yazi/mona-400.woff2) format('woff2'); }
+@font-face { font-family: Mona; font-weight: 600; font-display: swap; src: url(/yazi/mona-600.woff2) format('woff2'); }
+@font-face { font-family: Mona; font-weight: 700; font-display: swap; src: url(/yazi/mona-700.woff2) format('woff2'); }
+/* Renkler uygulamanın src/lib/tema.ts dosyasıyla aynıdır. */
+:root {
+  color-scheme: light dark;
+  --zemin: #fff; --cizgi: #e3e7e5; --metin: #14211f; --soluk: #5c6b68; --deniz: #123e4a; --denizsoluk: #b9ced2; --vurgu: #123e4a; --vurguustu: #fff; --nar: #c93a2b; --varis: #ff7a66;
+  --r0: #cfe3dd; --y0: #1f5a5c; --r1: #dde8c9; --y1: #4c6b2a; --r2: #f6e3b2; --y2: #7d540e; --r3: #f8d9c4; --y3: #8f431a; --r4: #f4cfc8; --y4: #a33225; --r5: #d3e1ec; --y5: #2b5878;
+  --kenar: clamp(20px, 5vw, 72px); --yay: cubic-bezier(.3, 1.35, .5, 1);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --zemin: #0e1716; --cizgi: #263331; --metin: #eef3f1; --soluk: #9dada9; --deniz: #091a21; --denizsoluk: #9db4b9; --vurgu: #dce9e6; --vurguustu: #0e1716; --nar: #ff7a66;
+  --r0: #1e4646; --y0: #a9d8cf; --r1: #364a28; --y1: #c6dca6; --r2: #4f401a; --y2: #f0d48c; --r3: #54321f; --y3: #f3bd98; --r4: #552a25; --y4: #ffb3a6; --r5: #21394c; --y5: #a9cbe4;
+} }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font: 400 17px/1.6 Mona, system-ui, sans-serif; color: var(--metin); background: var(--zemin); overflow-x: hidden; }
+h1, h2, strong { font-weight: 700; letter-spacing: -.028em; line-height: 1.06; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.2vw, 52px); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--varis); outline-offset: 3px; border-radius: 6px; }
+img, svg { display: block; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.atla { position: absolute; left: 12px; top: -80px; z-index: 9; background: #fff; color: #123e4a; padding: 10px 16px; border-radius: 12px; }
+.atla:focus { top: 12px; }
+.logo { height: 44px; width: auto; fill: currentColor; }
+.logo .iz { fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: .1 9.8; }
+.logo .varis { fill: var(--varis); }
+.cubuk { padding: 22px var(--kenar) 0; color: var(--vurgu); }
+.cubuk a { display: inline-block; }
+.dugme { display: inline-block; background: var(--vurgu); color: var(--vurguustu); font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 28px; }
+.dugme:active { transform: scale(.97); }
+
+/* Ana sayfa: deniz, kabartma ve kartpostal */
+.sahne { background: var(--deniz); color: #fff; padding-bottom: 0; }
+.sahne .cubuk { color: #fff; }
+.giris { padding: clamp(28px, 5vh, 56px) var(--kenar) 0; display: flex; gap: 24px clamp(32px, 6vw, 96px); align-items: end; justify-content: space-between; }
+.giris h1 { font-size: clamp(50px, 7.4vw, 124px); letter-spacing: -.045em; line-height: .94; }
+.yan { max-width: 440px; }
+.yan > p { color: var(--denizsoluk); }
+.sec { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.sec label { flex-basis: 100%; font-weight: 600; }
+.sec select, .sec button { font: 600 16px/1.2 Mona, system-ui, sans-serif; border: 0; border-radius: 24px; min-height: 48px; padding: 0 18px; cursor: pointer; }
+.sec select { appearance: none; color: #14211f; background: #fff url("/ok.svg") no-repeat right 14px center; padding-right: 38px; flex: 1 1 150px; max-width: 200px; min-width: 0; }
+.sec option { color: #14211f; background: #fff; }
+.sec button { background: rgb(255 255 255 / .13); color: #fff; }
+.sec button:hover { background: rgb(255 255 255 / .2); }
+.sec button:active { transform: scale(.97); }
+.harita { position: relative; margin-top: 12px; }
+.ic { position: relative; aspect-ratio: 2400 / 1032; }
+.kabartma, .ic > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ic > svg { overflow: visible; }
+#iller path { fill: #fff; fill-opacity: 0; cursor: pointer; transition: fill-opacity .18s; }
+@media (hover: hover) { #iller path:hover { fill-opacity: .22; } }
+#secili { fill: #fff; fill-opacity: .16; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+#yol, #bas, #son { pointer-events: none; }
+#yol { stroke: #fff; stroke-linecap: round; }
+#bas { fill: #fff; }
+#son { fill: var(--varis); stroke: #fff; }
+.kartpostal { position: absolute; left: 0; top: 0; width: clamp(270px, 23vw, 350px); background: #fff; color: #14211f; padding: 10px 10px 14px; border-radius: 5px; box-shadow: 0 2px 4px rgb(5 20 26 / .3), 0 22px 44px -12px rgb(5 20 26 / .55); rotate: -2.2deg; transition: opacity .16s, scale .16s; }
+.kartpostal.sag { rotate: 1.8deg; }
+.kartpostal.uzak { opacity: 0; scale: .92; }
+.kartpostal.kondu { transition: opacity .2s, scale .5s var(--yay); }
+.foto { position: relative; }
+.foto img { width: 100%; height: auto; border-radius: 2px; background: #cfe3dd; }
+.pul { position: absolute; right: 10px; top: 10px; width: 48px; rotate: 5deg; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .3)); }
+.pul path { fill: #fbfaf6; }
+.pul rect { fill: none; stroke: #123e4a; stroke-opacity: .4; }
+.pul text { font: 700 19px Mona, sans-serif; fill: #123e4a; text-anchor: middle; letter-spacing: -.4px; }
+figcaption { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; padding: 12px 6px 0; }
+figcaption strong { font-size: 28px; }
+figcaption span { font-weight: 600; color: #1f5a5c; }
+figcaption small { grid-column: 1 / -1; font-size: 13px; line-height: 1.45; color: #5c6b68; overflow-wrap: anywhere; }
+figcaption b { font-weight: 600; }
+figcaption a { white-space: normal; }
+
+.turler { padding: clamp(72px, 10vw, 140px) var(--kenar) 0; }
+.turler p { font-weight: 700; font-size: clamp(27px, 4.5vw, 62px); line-height: 1.26; letter-spacing: -.03em; max-width: 20em; }
+.tur { white-space: nowrap; }
+.tur img { display: inline-block; width: .82em; height: .82em; vertical-align: -.09em; margin-right: .04em; }
+.plan, .asistan, .topluluk { padding: clamp(88px, 12vw, 168px) var(--kenar) 0; display: grid; gap: 40px clamp(40px, 8vw, 128px); align-items: center; }
+.plan > div > p:not(.koc), .asistan p, .topluluk p { margin-top: 18px; max-width: 33em; color: var(--soluk); }
+.bilet { position: relative; width: 100%; max-width: 560px; justify-self: center; padding: 34px 32% 34px 34px; }
+.kagit { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kagit path { fill: var(--r2); }
+.bilet ol { position: relative; list-style: none; padding: 0; display: grid; gap: 26px; }
+.bilet li { position: relative; display: flex; gap: 16px; align-items: center; color: var(--y2); line-height: 1.35; font-size: 16px; }
+.bilet li img { width: 44px; height: 44px; flex: none; }
+.bilet li:not(:last-child)::after { content: ''; position: absolute; left: 20px; top: calc(50% + 22px); height: calc(100% - 18px); border-left: 4px dotted currentColor; opacity: .55; }
+.bilet b { display: block; font-weight: 600; color: var(--metin); font-size: 18px; }
+.bilet .koc { position: absolute; right: 0; top: 0; bottom: 0; width: 30.8%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--y2); text-align: center; }
+.bilet .koc b { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.03em; }
+.asistan blockquote { font-weight: 700; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.12; letter-spacing: -.035em; color: var(--nar); text-wrap: balance; }
+.asistan h2 { font-size: clamp(24px, 2.4vw, 32px); }
+/* Dosya çekmecesi: her konu kendi renginde bir dosya, en öndeki açık */
+.cekmece { position: relative; width: 100%; max-width: 560px; justify-self: center; aspect-ratio: 560 / 400; overflow: hidden; border-radius: 0 0 22px 22px; }
+.cekmece ul { list-style: none; padding: 0; }
+.cekmece li { position: absolute; left: 0; right: 0; }
+.cekmece li svg { width: 100%; height: auto; }
+.cekmece text { font: 600 18px Mona, sans-serif; fill: currentColor; }
+.cekmece li:nth-child(1) { top: 0; } .cekmece li:nth-child(2) { top: 9.5%; } .cekmece li:nth-child(3) { top: 19%; } .cekmece li:nth-child(4) { top: 28.5%; } .cekmece li:nth-child(5) { top: 38%; } .cekmece li:nth-child(6) { top: 47.5%; }
+.cekmece p { position: absolute; left: 6%; right: 6%; top: 64%; margin: 0 !important; color: var(--metin) !important; font-weight: 700; font-size: clamp(21px, 2.3vw, 32px); line-height: 1.18; letter-spacing: -.028em; text-wrap: balance; }
+.r0 path { fill: var(--r0); } .r1 path { fill: var(--r1); } .r2 path { fill: var(--r2); } .r3 path { fill: var(--r3); } .r4 path { fill: var(--r4); } .r5 path { fill: var(--r5); }
+.r0 { color: var(--y0); } .r1 { color: var(--y1); } .r2 { color: var(--y2); } .r3 { color: var(--y3); } .r4 { color: var(--y4); } .r5 { color: var(--y5); }
+
+/* Metin sayfaları */
+.metin { padding: clamp(40px, 7vw, 88px) var(--kenar) 0; max-width: 1180px; }
+.metin h1 { font-size: clamp(38px, 6vw, 76px); letter-spacing: -.038em; line-height: 1; }
+.ozet { font-size: clamp(18px, 1.7vw, 21px); color: var(--soluk); max-width: 36em; margin-top: 18px; }
+.taslak { margin-top: 24px; background: var(--r2); color: var(--y2); font-weight: 600; padding: 14px 18px; border-radius: 16px; max-width: 36em; }
+.iki { margin-top: 56px; display: grid; gap: 40px clamp(40px, 7vw, 104px); }
+.iki nav ol { list-style: none; padding: 0; font-size: 15px; line-height: 1.4; color: var(--soluk); }
+.iki nav a { display: block; padding: 7px 0; text-decoration: none; }
+.iki nav a:hover { color: var(--metin); text-decoration: underline; }
+.metin section { max-width: 40em; scroll-margin-top: 28px; }
+.metin section + section { margin-top: 52px; }
+.dar { margin-top: 56px; }
+.metin h2 { font-size: 25px; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 12px; }
+.metin section p + p, .metin dl + p, .metin ul + p { margin-top: 14px; }
+.metin dl > div { padding: 15px 0; border-bottom: 1px solid var(--cizgi); }
+.metin dl > div:last-child { border: 0; }
+dt { font-weight: 600; }
+dd { margin: 3px 0 0; color: var(--soluk); }
+.metin section ul, .adim { padding-left: 1.3em; display: grid; gap: 8px; }
+.metin li::marker { color: var(--nar); font-weight: 700; }
+.metin .dugme { margin-top: 8px; }
+.soluk, .tarih { color: var(--soluk); }
+.tarih { margin-top: 52px; font-size: 15px; }
+.yok { min-height: 56vh; }
+.yok p + p { margin-top: 28px; }
+
+footer { margin-top: clamp(96px, 13vw, 180px); color: var(--denizsoluk); }
+.kenar { width: 100%; height: clamp(44px, 6vw, 90px); margin-bottom: -1px; }
+.k1 { fill: var(--deniz); fill-opacity: .45; }
+.k2 { fill: var(--deniz); }
+.k3 { fill: var(--zemin); }
+.sahne .kenar { margin-top: 24px; position: relative; bottom: -1px; }
+.alt { background: var(--deniz); padding: 28px var(--kenar) 48px; font-size: 14.5px; }
+.altust { display: flex; flex-wrap: wrap; gap: 28px 64px; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 40px; }
+.altust nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 16px; }
+.altust nav a { padding: 8px 0; text-decoration: none; }
+.altust nav a:hover { text-decoration: underline; }
+.alt p { max-width: 52em; }
+.alt p + p { margin-top: 8px; }
+
+@media (min-width: 900px) {
+  .giris h1 { white-space: nowrap; }
+  .plan, .topluluk { grid-template-columns: 1fr 1.05fr; }
+  .asistan { grid-template-columns: 1.5fr 1fr; align-items: end; }
+  .iki { grid-template-columns: 220px 1fr; }
+  .iki nav { position: sticky; top: 32px; align-self: start; }
+}
+@media (max-width: 1099px) {
+  .giris { display: block; }
+  .yan { margin-top: 20px; max-width: 34em; }
+}
+@media (max-width: 899px) {
+  .harita { margin-top: 28px; }
+  .kaydir { overflow-x: auto; scrollbar-width: none; }
+  .kaydir::-webkit-scrollbar { display: none; }
+  .ic { width: 800px; margin: 0 20px; }
+  .kartpostal { position: relative; margin: -24px auto 0; width: min(86vw, 360px); }
+  .iki nav { border-bottom: 1px solid var(--cizgi); padding-bottom: 24px; }
+  .bilet { padding: 26px 32% 26px 20px; }
+  .bilet li { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01s !important; } html { scroll-behavior: auto; } }
