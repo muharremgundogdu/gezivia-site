@@ -1,0 +1,6 @@
+Gezivia yer listesi
+
+Bu liste Open Database License (ODbL) 1.0 ile paylaşılır: https://opendatacommons.org/licenses/odbl/1-0/
+Kullanırken şu künyeyi göster: © OpenStreetMap katkıcıları (ODbL), Wikidata (CC0), Gezivia
+Listeyi değiştirip herkese açarsan aynı lisansla paylaşman gerekir.
+Bilgiler olduğu gibi verilir, doğruluğu için güvence verilmez.
