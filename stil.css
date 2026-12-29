@@ -157,6 +157,46 @@ dd { margin: 3px 0 0; color: var(--soluk); }
 .yok { min-height: 56vh; }
 .yok p + p { margin-top: 28px; }
 
+/* Paylaşılan bağlantılar: yer, şehir, rota, soru ve anı */
+.kapak { position: relative; background: var(--deniz); overflow: hidden; }
+.kapak > img, .kapak > .ilharita { width: 100%; height: clamp(300px, 58vh, 620px); object-fit: cover; }
+.kapak::before { content: ''; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(180deg, rgb(6 22 26 / .62), rgb(6 22 26 / 0)); z-index: 1; }
+.kapak .cubuk { position: absolute; inset: 0 0 auto; z-index: 2; color: #fff; }
+.dalga { display: block; height: clamp(30px, 4vw, 60px); background: var(--zemin); -webkit-mask: url(/dalga.svg) 0 0 / 100% 100% no-repeat; mask: url(/dalga.svg) 0 0 / 100% 100% no-repeat; }
+.dalga.koyu { background: var(--deniz); margin-bottom: -1px; }
+.kapak .dalga { position: absolute; left: 0; right: 0; bottom: -1px; }
+.ilharita path { fill: #fff; fill-opacity: .14; stroke: #fff; stroke-linejoin: round; }
+.ilharita circle { fill: #c93a2b; stroke: #fff; }
+.yer { max-width: 1120px; margin: 0 auto; padding: 22px var(--kenar) 0; }
+.yer h1 { font-size: clamp(40px, 6.4vw, 80px); letter-spacing: -.04em; line-height: 1; overflow-wrap: break-word; }
+.nerede { margin-top: 12px; font-size: 18px; color: var(--soluk); }
+.nerede a { color: var(--metin); font-weight: 600; text-decoration: none; }
+.nerede a:hover { text-decoration: underline; }
+.git { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 26px; }
+.git .indir { margin-top: 0; }
+.git p.indir { box-shadow: none; padding: 13px 4px; color: var(--soluk); }
+.git a.indir { background: var(--vurgu); color: var(--vurguustu); }
+.git .indir svg { color: var(--nar); }
+.dugme.ikincil { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px var(--cizgi); }
+[hidden] { display: none !important; }
+#acyok { margin-top: 14px; }
+.tanit { margin-top: 34px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.62; max-width: 36em; }
+.yer .atif { margin-top: 14px; }
+.cevre { margin-top: clamp(56px, 7vw, 96px); display: grid; gap: 36px clamp(36px, 6vw, 84px); align-items: start; }
+.cevre > .ilharita { width: 100%; border-radius: 26px; background: var(--deniz); }
+.cevre h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 12px; }
+.yakin { list-style: none; padding: 0; }
+.yakin a { display: flex; gap: 16px; align-items: center; padding: 9px 0; text-decoration: none; color: var(--soluk); font-size: 15.5px; line-height: 1.4; }
+.yakin img:not(.pin img), .yakin .pin { width: 76px; height: 76px; flex: none; object-fit: cover; border-radius: 24px 30px 22px 32px; background: var(--r0); }
+.yakin li:nth-child(even) img:not(.pin img), .yakin li:nth-child(even) .pin { border-radius: 31px 22px 30px 24px; }
+.yakin .pin { display: grid; place-items: center; }
+.yakin b { display: block; color: var(--metin); font-weight: 600; font-size: 18px; line-height: 1.3; }
+.yakin a:hover b { text-decoration: underline; }
+.gonderi { display: grid; gap: 48px clamp(40px, 8vw, 128px); padding: clamp(36px, 6vw, 80px) var(--kenar) 0; align-items: center; justify-items: start; }
+.gonderi h1 { font-size: clamp(44px, 7.4vw, 104px); letter-spacing: -.042em; line-height: .97; }
+.gonderi .telefon { --g: clamp(220px, 24vw, 320px); }
+.gonderi .telefon img { width: 100%; height: auto; border-radius: calc(var(--g) * .11); }
+
 footer { margin-top: clamp(96px, 13vw, 180px); color: var(--denizsoluk); }
 .kenar { width: 100%; height: clamp(44px, 6vw, 90px); margin-bottom: -1px; }
 .k1 { fill: var(--deniz); fill-opacity: .45; }
@@ -176,6 +216,9 @@ footer { margin-top: clamp(96px, 13vw, 180px); color: var(--denizsoluk); }
   .plan, .topluluk { grid-template-columns: 1fr 1.05fr; }
   .asistan { grid-template-columns: 1.5fr 1fr; align-items: end; }
   .iki { grid-template-columns: 220px 1fr; }
+  .cevre:not([data-tek]) { grid-template-columns: 1fr 1.1fr; }
+  .cevre > .ilharita { position: sticky; top: 28px; }
+  .gonderi { grid-template-columns: 1fr auto; }
   .iki nav { position: sticky; top: 32px; align-self: start; }
 }
 @media (max-width: 1199px) { .sec label { flex-basis: 100%; } }

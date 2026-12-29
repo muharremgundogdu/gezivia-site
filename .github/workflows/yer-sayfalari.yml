@@ -1,0 +1,25 @@
+# Paylaşılan yer ve şehir bağlantılarının sayfalarını her gece yeniler; yönetimden eklenen yer ve kapak ertesi gün sitede de olur.
+name: Yer sayfaları
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '17 1 * * *' }]
+  push: { branches: [main], paths: ['.github/kalip.json', '.github/yer-sayfalari.mjs'] }
+permissions: { contents: write, pages: write }
+concurrency: yer-listesi
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node .github/yer-sayfalari.mjs
+      - name: Kaydet ve yayınla
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add mekan sehir sitemap-yerler.xml
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git -c user.name=Gezivia -c user.email=destek@gezivia.app commit -qm "Yer sayfaları yenilendi"
+          git pull -q --rebase && git push -q
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

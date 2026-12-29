@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://gezivia.app/sitemap.xml
+Sitemap: https://gezivia.app/sitemap-yerler.xml
