@@ -150,7 +150,8 @@ dt { font-weight: 600; }
 dd { margin: 3px 0 0; color: var(--soluk); }
 .metin section ul, .adim { padding-left: 1.3em; display: grid; gap: 8px; }
 .metin li::marker { color: var(--nar); font-weight: 700; }
-.metin .dugme { margin-top: 8px; }
+.metin .dugme { margin-top: 8px; margin-right: 6px; }
+.metin .lisans { display: block; color: var(--metin, inherit); font-size: .88em; margin-top: 2px; }
 .soluk, .tarih { color: var(--soluk); }
 .tarih { margin-top: 52px; font-size: 15px; }
 .yok { min-height: 56vh; }

@@ -1,0 +1,25 @@
+# Yer listesini her ayın 5'inde yeniler. Yer verisi ayın 3'ünde tazelenir; liste onu izler.
+name: Yer listesi
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '41 3 5 * *' }]
+permissions: { contents: write, pages: write }
+concurrency: yer-listesi
+jobs:
+  yaz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: node .github/yer-listesi.mjs
+      - name: Kaydet ve yayınla
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add liste
+          git diff --cached --quiet && { echo "Değişiklik yok"; exit 0; }
+          git -c user.name=Gezivia -c user.email=destek@gezivia.app commit -qm "Yer listesi yenilendi"
+          git pull -q --rebase && git push -q
+          # İşin kendi gönderimi siteyi kendiliğinden kurmaz, ayrıca istenir.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
