@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "app.gezivia",
+   "sha256_cert_fingerprints": [
+    "D5:9A:03:6C:AF:9E:01:82:EE:9D:0A:3D:0F:AD:76:0C:A4:34:84:1A:1F:08:EC:6C:1A:26:9F:A1:EA:9D:18:E6"
+   ]
+  }
+ }
+]
