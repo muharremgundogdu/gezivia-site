@@ -30,6 +30,12 @@ img, svg { display: block; }
 .cubuk .git { font-weight: 600; text-decoration: none; padding: 10px 0; }
 .cubuk .git:hover { text-decoration: underline; }
 .cubuk a { display: inline-block; }
+.cubuk nav { display: flex; align-items: center; gap: 26px; }
+.cubuk .dil { font-weight: 600; text-decoration: none; padding: 9px 18px; border-radius: 22px; box-shadow: inset 0 0 0 1.5px currentColor; }
+.cubuk .dil:hover { text-decoration: underline; }
+.cubuk .dil:active { transform: scale(.97); }
+@media (max-width: 459px) { .cubuk nav:has(.dil) .git { display: none; } }
+.cevrilen { margin-top: 14px; }
 .dugme { display: inline-block; background: var(--vurgu); color: var(--vurguustu); font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 28px; }
 .dugme:active { transform: scale(.97); }
 
@@ -39,7 +45,7 @@ img, svg { display: block; }
 .acilis { --g: clamp(272px, 23vw, 344px); display: grid; grid-template: auto auto / minmax(0, 1fr) var(--g); column-gap: clamp(28px, 4vw, 72px); padding: 0 var(--kenar); }
 .giris { grid-area: 1 / 1; padding-top: clamp(24px, 5vh, 56px); }
 .giris h1 { font-size: clamp(50px, 7.6vw, 128px); letter-spacing: -.045em; line-height: .94; }
-.giris > p:not(.indir) { margin-top: 20px; max-width: 31em; font-size: clamp(17px, 1.4vw, 20px); color: var(--denizsoluk); }
+.giris > p:not(.indir) { text-wrap: pretty; margin-top: 20px; max-width: 31em; font-size: clamp(17px, 1.4vw, 20px); color: var(--denizsoluk); }
 .indir { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 13px 24px 13px 18px; border-radius: 28px; font-weight: 600; text-decoration: none; background: #fff; color: #14211f; }
 .indir svg { width: 22px; height: 22px; color: #c93a2b; }
 p.indir { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
@@ -173,6 +179,7 @@ dd { margin: 3px 0 0; color: var(--soluk); }
 .nerede a { color: var(--metin); font-weight: 600; text-decoration: none; }
 .nerede a:hover { text-decoration: underline; }
 .git { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 26px; }
+.cubuk .git { margin-top: 0; }
 .git .indir { margin-top: 0; }
 .git p.indir { box-shadow: none; padding: 13px 4px; color: var(--soluk); }
 .git a.indir { background: var(--vurgu); color: var(--vurguustu); }

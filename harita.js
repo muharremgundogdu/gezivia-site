@@ -1,11 +1,11 @@
 // Haritada bir ile dokununca noktalı yol oraya gider, telefondaki şehir listesi o ilde durur. 404 sayfasında yalnızca yazıyı seçer.
 (() => {
-  const $ = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id), en = document.documentElement.lang === 'en';
   if ($('yokyazi')) {
     if (/^\/(mekan|rota|soru|sehir)\//.test(location.pathname)) {
-      $('yokbaslik').textContent = 'Bu bağlantı uygulamada açılır';
-      $('yokyazi').textContent = 'Sana Gezivia’dan bir yer gönderilmiş. Gezivia, Türkiye için gezi uygulaması; yakında Google Play’de.';
-      $('yokgit').textContent = 'Uygulamaya bak';
+      $('yokbaslik').textContent = en ? 'This link opens in the app' : 'Bu bağlantı uygulamada açılır';
+      $('yokyazi').textContent = en ? 'Someone sent you a place from Gezivia, the travel app for Türkiye. Coming soon to Google Play.' : 'Sana Gezivia’dan bir yer gönderilmiş. Gezivia, Türkiye için gezi uygulaması; yakında Google Play’de.';
+      $('yokgit').textContent = en ? 'See the app' : 'Uygulamaya bak';
     }
     return;
   }
@@ -30,7 +30,7 @@
   };
   /** Dar ekranda harita yana kayar; seçilen il ortaya gelir. */
   const ortala = ([x], yumusak) => { if (!genis.matches) kaydir.scrollTo({ left: x / k + 20 - kaydir.clientWidth / 2, behavior: yumusak && !az.matches ? 'smooth' : 'auto' }); };
-  const yaz = (p, v) => { $('ilad').textContent = v.ad; $('ilsayi').textContent = `${v.n} yer`; $('yer').textContent = v.yer; $('kim').textContent = v.atif; $('kim').href = v.kaynak; };
+  const yaz = (p, v) => { $('ilad').textContent = v.ad; $('ilsayi').textContent = `${v.n} ${en ? 'places' : 'yer'}`; $('yer').textContent = v.yer; $('kim').textContent = v.atif; $('kim').href = v.kaynak; };
   const git = async (p, nereden) => {
     const v = veri[p], a = nereden ?? veri[su].m; if (!v || (p === su && !nereden)) return;
     const benim = ++sira; su = p; sec.value = p;
@@ -53,7 +53,7 @@
     ortu.setAttribute('stroke-dashoffset', 0); koy(son, v.m); yaz(p, v);
   };
   olcu();
-  fetch('/veri.json').then((r) => r.json()).then((d) => {
+  fetch(en ? '/en/veri.json' : '/veri.json').then((r) => r.json()).then((d) => {
     veri = d; koy(son, d[su].m); ortala(d[su].m, false); goster(su, false);
     raf.addEventListener('click', (o) => { const p = o.target.closest('[data-il]')?.dataset.il; if (p) git(Number(p)); });
     $('iller').addEventListener('click', (o) => { const p = o.target.closest('[data-il]')?.dataset.il; if (p) git(Number(p)); });
